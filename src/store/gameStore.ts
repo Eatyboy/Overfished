@@ -14,7 +14,7 @@ import { mulberry32 } from '../game/random'
 import { continueTutorial, endTutorial, startTutorial, tutorialDecide } from '../game/tutorial'
 import { SHIFT_CLOCK } from '../data/start'
 
-export type Screen = 'title' | 'desk' | 'summary' | 'gameOver'
+export type Screen = 'title' | 'intro' | 'desk' | 'summary' | 'gameOver'
 
 /** Each half of a scene change: fade to black, then back in (1 second in all). */
 export const FADE_MS = 500
@@ -28,6 +28,8 @@ export type Fade = 'out' | 'in' | null
 export interface GameState extends Progress {
   screen: Screen
   fade: Fade
+  /** From the title screen: show the intro that sets up the game. */
+  showIntro: () => void
   /** Start a fresh game and go to the inspection desk. */
   startShift: () => void
   returnToTitle: () => void
@@ -98,6 +100,7 @@ export const useGameStore = create<GameState>()((set, get) => {
     screen: 'title',
     fade: null,
     speed: 1,
+    showIntro: () => !fadingOut() && go({ screen: 'intro' }),
     startShift: () => !fadingOut() && go({ ...startTutorial(newGame(rand)), screen: 'desk' }),
     returnToTitle: () => !fadingOut() && go({ screen: 'title' }),
     decide: (decision) => {
@@ -120,7 +123,7 @@ export const useGameStore = create<GameState>()((set, get) => {
     skipToDay: (day) => {
       if (fadingOut()) return
       const s = get()
-      const base = s.screen === 'title' || s.outcome ? newGame(rand) : s
+      const base = s.screen === 'title' || s.screen === 'intro' || s.outcome ? newGame(rand) : s
       go({ ...startTutorial(skipToDay(base, day, rand)), screen: 'desk' })
     },
   }

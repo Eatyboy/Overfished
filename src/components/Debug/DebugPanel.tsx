@@ -26,7 +26,7 @@ export function DebugPanel() {
             key={d}
             type="button"
             className={styles.day}
-            aria-current={screen !== 'title' && d === day ? 'true' : undefined}
+            aria-current={screen !== 'title' && screen !== 'intro' && d === day ? 'true' : undefined}
             onClick={() => skipToDay(d)}
           >
             {d}

@@ -1,0 +1,93 @@
+/* All positions are in 1440×900 stage units, matching the Figma frame. */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  padding: 80px 0;
+  background: var(--teal-deep);
+}
+
+/*
+ * The text fades in once the scene fade has lifted (500 ms), and the button after it,
+ * so the player reads before they're offered a way on.
+ */
+.text {
+  width: 860px;
+  animation: fadeIn 900ms ease-out 500ms both;
+}
+
+.title {
+  margin: 0 0 32px;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 3px 3px 0 #0e171b;
+}
+
+.paragraph {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--cream);
+}
+
+.paragraph + .paragraph {
+  margin-top: 20px;
+}
+
+/* The title screen's Start button, smaller. */
+.continue {
+  width: 300px;
+  height: 52px;
+  border: 0;
+  border-top: 4px solid var(--tan-light);
+  background: var(--tan);
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow:
+    0 0 0 6px var(--ink),
+    10px 16px 0 6px var(--ink);
+  animation: fadeIn 600ms ease-out 1600ms both;
+}
+
+.continue:hover {
+  background: var(--tan-light);
+}
+
+.continue:active {
+  transform: translate(5px, 8px);
+  box-shadow:
+    0 0 0 6px var(--ink),
+    5px 8px 0 6px var(--ink);
+}
+
+.continue:focus-visible {
+  outline: 4px dashed var(--cream);
+  outline-offset: 12px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text,
+  .continue {
+    animation: none;
+  }
+}

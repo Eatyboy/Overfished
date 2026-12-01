@@ -1,6 +1,7 @@
 import { Stage } from './components/Stage/Stage'
 import { SceneFade } from './components/Stage/SceneFade'
 import { TitleScreen } from './components/TitleScreen/TitleScreen'
+import { Intro } from './components/Intro/Intro'
 import { InspectionDesk } from './components/InspectionDesk/InspectionDesk'
 import { DaySummary } from './components/DaySummary/DaySummary'
 import { GameOver } from './components/GameOver/GameOver'
@@ -13,6 +14,7 @@ const debugEnabled = import.meta.env.DEV || new URLSearchParams(window.location.
 
 const SCREENS = {
   title: TitleScreen,
+  intro: Intro,
   desk: InspectionDesk,
   summary: DaySummary,
   gameOver: GameOver,

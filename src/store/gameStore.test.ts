@@ -44,6 +44,18 @@ describe('gameStore', () => {
     expect(regulations.map((r) => r.id)).toEqual(['san-diego-waters', 'off-limits'])
   })
 
+  it('shows the intro after Start, then the desk after Continue, fading each time', () => {
+    store().showIntro()
+    expect(store()).toMatchObject({ screen: 'title', fade: 'out' })
+    settle()
+    expect(store()).toMatchObject({ screen: 'intro', fade: null })
+    store().startShift()
+    expect(store().fade).toBe('out')
+    settle()
+    expect(store()).toMatchObject({ screen: 'desk', fade: null })
+    expect(store().shift.day).toBe(1)
+  })
+
   it('moves to the inspection desk when a shift starts', () => {
     store().startShift()
     settle()

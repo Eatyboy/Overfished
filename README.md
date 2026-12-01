@@ -157,6 +157,7 @@ src/
   components/
     Stage/          # fixed 1440×900 canvas, scaled to fit the window
     TitleScreen/    # title screen + animated harbor scene
+    Intro/          # scene-setting text between Start and the first shift (text in data/intro.ts)
     DaySummary/     # end-of-day ledger and upgrade shop
     GameOver/       # collapse / port-closed / season-complete screen
     InspectionDesk/ # header, harbor window, biodiversity bar, budget + verification tools, documents, regulations, accept/reject, notices

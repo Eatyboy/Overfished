@@ -3,7 +3,7 @@ import { HarborScene } from './HarborScene'
 import styles from './TitleScreen.module.css'
 
 export function TitleScreen() {
-  const startShift = useGameStore((s) => s.startShift)
+  const showIntro = useGameStore((s) => s.showIntro)
 
   return (
     <main className={styles.screen}>
@@ -12,7 +12,7 @@ export function TitleScreen() {
       <p className={styles.eyebrow}>Group 8 · SYN 100</p>
       <h1 className={styles.title}>Overfished</h1>
 
-      <button type="button" className={styles.start} onClick={startShift}>
+      <button type="button" className={styles.start} onClick={showIntro}>
         Start
       </button>
 
