@@ -6,6 +6,7 @@ import { DaySummary } from './components/DaySummary/DaySummary'
 import { GameOver } from './components/GameOver/GameOver'
 import { DebugPanel } from './components/Debug/DebugPanel'
 import { useGameStore } from './store/gameStore'
+import { useThemeMusic } from './audio/useThemeMusic'
 
 /** The debug panel shows in dev builds, or in any build when the URL has `?debug`. */
 const debugEnabled = import.meta.env.DEV || new URLSearchParams(window.location.search).has('debug')
@@ -18,7 +19,9 @@ const SCREENS = {
 }
 
 export default function App() {
-  const Screen = SCREENS[useGameStore((s) => s.screen)]
+  const screen = useGameStore((s) => s.screen)
+  const Screen = SCREENS[screen]
+  useThemeMusic(screen)
 
   return (
     <>
