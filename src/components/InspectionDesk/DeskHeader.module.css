@@ -12,62 +12,55 @@
   background: var(--ink);
 }
 
-.day {
+/* Every piece of text in the bar: the same pixel font, size and shadow. Colour alone sets them apart. */
+.day,
+.date,
+.time,
+.budget {
   margin: 0;
   font-family: var(--font-pixel);
   font-weight: 400;
-  font-size: 24px;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--cream);
-  text-shadow: 3px 3px 0 #0e171b;
-}
-
-.date,
-.budget {
-  margin: 0;
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--cream);
-  opacity: 0.85;
+  text-shadow: 2px 2px 0 #0e171b;
 }
 
 /* Time on the left (day, date, shift clock); the port budget on the right. */
 .left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
 }
 
-/* The budget's label is styled like the date, but not dimmed, so the amount stays at full strength. */
+/* A vertical bar between the day, the date and the clock, in the brown of the bar's bottom edge. */
+.divider {
+  width: 4px;
+  height: 26px;
+  background: var(--brown);
+}
+
 .budget {
   display: flex;
   align-items: center;
   white-space: nowrap;
-  opacity: 1;
 }
 
 .money,
 .negative {
   margin-left: 14px;
-  font-family: var(--font-pixel);
-  font-size: 20px;
-  letter-spacing: 0;
-  color: var(--bar-on);
-  text-shadow: 2px 2px 0 #0e171b;
+  color: var(--tan-light);
 }
 
 .negative {
   color: var(--red-light);
 }
 
-/* The shift clock, in big pixel digits. */
+/* The shift clock. */
 .time {
-  font-family: var(--font-pixel);
-  font-size: 20px;
-  line-height: 1;
-  color: var(--tan-light);
-  text-shadow: 2px 2px 0 #0e171b;
+  color: var(--bar-on);
 }
 
 /* Last hour of the shift: the clock turns red and blinks. */

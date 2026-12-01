@@ -63,7 +63,6 @@ export function shiftForDay(day: number): ShiftInfo {
     date: dateOfDay(START_DATE, day),
     location: PORT.location,
     booth: PORT.booth,
-    order: day,
     vesselNumber: 1,
   }
 }

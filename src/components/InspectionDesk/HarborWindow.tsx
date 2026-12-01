@@ -164,8 +164,6 @@ export function HarborWindow({ vesselNumber, arrivalNo, minutes }: HarborWindowP
         <Px x={17} y={79} width={731} height={4} fill="var(--brown)" />
         <Px x={17} y={79} width={7} height={250} fill="var(--brown)" />
         <Px x={742} y={79} width={6} height={250} fill="var(--brown)" />
-        <Px x={219} y={83} width={4} height={244} fill="var(--brown)" />
-        <Px x={223} y={83} width={10} height={244} fill="var(--ink)" />
 
         {/* sill */}
         <Px x={0} y={327} width={760} height={14} fill="var(--brown)" />

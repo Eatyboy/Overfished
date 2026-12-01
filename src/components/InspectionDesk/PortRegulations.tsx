@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
-import type { Regulation, ShiftInfo } from '../../game/types'
-import { formatDate } from '../../game/date'
+import type { Regulation } from '../../game/types'
 import paper from './Paper.module.css'
 import styles from './PortRegulations.module.css'
 import type { DragProps } from './useDeskDocuments'
@@ -9,7 +8,6 @@ import type { Marks } from '../../data/tutorial'
 import { paginate } from './paginate'
 
 interface PortRegulationsProps {
-  shift: ShiftInfo
   regulations: Regulation[]
   drag: DragProps
   /** Tutorial: rules to mark with a highlighter. The sheet turns to the page of the first one. */
@@ -37,7 +35,7 @@ function pagesOf(list: HTMLElement): string[][] {
 /** Keep a press on a page button from starting a drag of the whole sheet. */
 const keepFromDrag = (e: PointerEvent) => e.stopPropagation()
 
-export function PortRegulations({ shift, regulations, drag, marks = {} }: PortRegulationsProps) {
+export function PortRegulations({ regulations, drag, marks = {} }: PortRegulationsProps) {
   const list = useRef<HTMLOListElement>(null)
   const key = regulations.map((r) => r.id).join()
   const [pagination, setPagination] = useState<Pagination | null>(null)
@@ -86,10 +84,6 @@ export function PortRegulations({ shift, regulations, drag, marks = {} }: PortRe
     <article {...drag} className={`${paper.paper} ${styles.regulations}`} aria-label="Port regulations" data-tutorial="regulations">
       <p className={paper.meta}>Ministry of Marine Affairs</p>
       <h2 className={paper.title}>Port Regulations</h2>
-
-      <p className={styles.band}>
-        Day {shift.day} &nbsp;/&nbsp; {formatDate(shift.date)} &nbsp;/&nbsp; Order {pad2(shift.order)}
-      </p>
 
       {regulations.length === 0 && <p className={styles.ruleText}>No regulations in force today.</p>}
 

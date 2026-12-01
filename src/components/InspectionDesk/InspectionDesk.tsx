@@ -127,7 +127,6 @@ export function InspectionDesk() {
           marks={marks}
         />
         <PortRegulations
-          shift={shift}
           regulations={regulations}
           drag={drag('regulations')}
           marks={marks}

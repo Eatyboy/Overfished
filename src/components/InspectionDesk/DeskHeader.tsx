@@ -23,13 +23,15 @@ export function DeskHeader({ shift, minutes, money }: DeskHeaderProps) {
     <header className={styles.header}>
       <div className={styles.left}>
         <h1 className={styles.day}>Day {shift.day}</h1>
+        <span className={styles.divider} aria-hidden="true" />
         <time className={styles.date}>{formatDate(shift.date)}</time>
+        <span className={styles.divider} aria-hidden="true" />
         <time className={`${styles.time} ${closing ? styles.closing : ''}`} role="timer" aria-label="Shift clock" data-tutorial="clock">
           {formatClock(minutes)}
         </time>
       </div>
       <p className={styles.budget}>
-        Port budget <span className={money < 0 ? styles.negative : styles.money}>${money}</span>
+        Port budget: <span className={money < 0 ? styles.negative : styles.money}>${money}</span>
       </p>
     </header>
   )

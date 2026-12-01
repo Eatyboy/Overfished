@@ -96,7 +96,6 @@ export interface ShiftInfo {
   date: GameDate
   location: string
   booth: string
-  order: number
   /** Ships seen so far today, counting the one at the booth. */
   vesselNumber: number
 }

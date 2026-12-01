@@ -3,15 +3,6 @@
   width: 392px;
 }
 
-.band {
-  margin: 12px 0 0;
-  padding: 7px 12px;
-  background: var(--paper-band);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 /*
  * Later days list up to 12 rules, more than fit on the sheet, so they're split into pages (see
  * PortRegulations). The list takes the space between the band and the footer.
