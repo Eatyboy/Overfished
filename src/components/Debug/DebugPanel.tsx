@@ -13,6 +13,8 @@ export function DebugPanel() {
   const speed = useGameStore((s) => s.speed)
   const setSpeed = useGameStore((s) => s.setSpeed)
   const endDay = useGameStore((s) => s.endDay)
+  const tutorial = useGameStore((s) => s.tutorial)
+  const skipTutorial = useGameStore((s) => s.skipTutorial)
 
   return (
     <details className={styles.panel}>
@@ -50,6 +52,14 @@ export function DebugPanel() {
 
       <button type="button" className={`${styles.day} ${styles.wide}`} disabled={screen !== 'desk'} onClick={endDay}>
         End day now
+      </button>
+      <button
+        type="button"
+        className={`${styles.day} ${styles.wide}`}
+        disabled={screen !== 'desk' || tutorial === null}
+        onClick={skipTutorial}
+      >
+        Skip tutorial
       </button>
     </details>
   )

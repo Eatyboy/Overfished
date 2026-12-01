@@ -46,6 +46,15 @@ export interface Progress {
   season: SeasonLog
   /** Set once the game is over. */
   outcome: Outcome | null
+  /** The guided tutorial running today (see game/tutorial), or null. The shift clock waits for it. */
+  tutorial: TutorialProgress | null
+}
+
+export interface TutorialProgress {
+  /** Index of the current step in today's tutorial. */
+  step: number
+  /** Wrong calls made on the current step; after one, the step shows its hint. */
+  misses: number
 }
 
 export function shiftForDay(day: number): ShiftInfo {
@@ -116,7 +125,7 @@ export function isCorrectDecision(
   return isLegal(ship, regulations, ctx) === (decision === 'accept')
 }
 
-function nextShip(
+export function nextShip(
   rand: Rng,
   arrivalNo: number,
   shift: ShiftInfo,
@@ -160,6 +169,7 @@ export function newGame(rand: Rng): Progress {
     log: emptyLog(biodiversity),
     season: emptySeason(),
     outcome: null,
+    tutorial: null,
   }
 }
 
@@ -280,7 +290,7 @@ export function advanceTime(p: Progress, ms: number): Progress {
   const elapsedMs = p.elapsedMs + ms
   if (!isShiftOver(elapsedMs)) return { ...p, elapsedMs }
 
-  const closed = { ...p, elapsedMs, viewing: null, ticket: null, briefing: false, bulletin: false }
+  const closed = { ...p, elapsedMs, viewing: null, ticket: null, briefing: false, bulletin: false, tutorial: null }
   const expense = ECONOMY.operatingExpense
   if (p.money < expense) return { ...closed, outcome: 'bankrupt' }
 
@@ -335,6 +345,7 @@ function beginDay(p: Progress, day: number, biodiversity: number, rand: Rng): Pr
     bulletin: shift.day === FALSIFIED_REPORTS.startDay,
     newDay: false,
     ticket: null,
+    tutorial: null,
     log: emptyLog(biodiversity),
   }
 }

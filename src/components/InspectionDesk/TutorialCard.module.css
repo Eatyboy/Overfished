@@ -1,0 +1,124 @@
+/*
+ * The training card sits in the top strip (stage y 64–359), growing up from just above the desk, so the
+ * papers stay readable. Right: over the verification panel. Left: over the harbor window.
+ */
+.card {
+  position: absolute;
+  bottom: 554px;
+  z-index: 9;
+  box-sizing: border-box;
+  padding: 12px 22px 14px;
+  background: #ead7b0;
+  color: var(--ink);
+  border-top: 8px solid var(--green);
+  box-shadow:
+    inset 0 3px 0 #f4e6c6,
+    6px 8px 0 var(--ink);
+  animation: pop 180ms steps(3, jump-end) both;
+}
+
+.right {
+  left: 792px;
+  width: 615px;
+}
+
+.left {
+  left: 24px;
+  width: 718px;
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(16px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.meta {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+
+.title {
+  margin: 6px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.text {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.hint {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 2px dashed var(--paper-muted);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--red);
+  animation: shake 240ms steps(4, jump-none);
+}
+
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--paper-muted);
+}
+
+.button {
+  padding: 8px 20px;
+  border: 0;
+  border-top: 3px solid var(--tan-light);
+  background: var(--tan);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    5px 6px 0 4px var(--ink);
+}
+
+.button:active {
+  transform: translate(3px, 4px);
+  box-shadow:
+    0 0 0 4px var(--ink),
+    2px 2px 0 4px var(--ink);
+}
+
+.button:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .hint {
+    animation: none;
+  }
+}

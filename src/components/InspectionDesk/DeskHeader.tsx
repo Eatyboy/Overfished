@@ -24,7 +24,7 @@ export function DeskHeader({ shift, minutes, money }: DeskHeaderProps) {
       <div className={styles.left}>
         <h1 className={styles.day}>Day {shift.day}</h1>
         <time className={styles.date}>{formatDate(shift.date)}</time>
-        <time className={`${styles.time} ${closing ? styles.closing : ''}`} role="timer" aria-label="Shift clock">
+        <time className={`${styles.time} ${closing ? styles.closing : ''}`} role="timer" aria-label="Shift clock" data-tutorial="clock">
           {formatClock(minutes)}
         </time>
       </div>

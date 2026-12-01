@@ -11,6 +11,7 @@ import {
   type Progress,
 } from '../game/loop'
 import { mulberry32 } from '../game/random'
+import { continueTutorial, endTutorial, startTutorial, tutorialDecide } from '../game/tutorial'
 import { SHIFT_CLOCK } from '../data/start'
 
 export type Screen = 'title' | 'desk' | 'summary' | 'gameOver'
@@ -38,6 +39,10 @@ export interface GameState extends Progress {
   /** Close the start-of-day briefing, starting the shift clock. */
   dismissBriefing: () => void
   dismissBulletin: () => void
+  /** Close a tutorial step that has no decision to make. */
+  continueTutorial: () => void
+  /** Debug: end today's tutorial now. */
+  skipTutorial: () => void
   /** Advance the shift clock by `ms` of real time. */
   tick: (ms: number) => void
   /** Buy an upgrade from the end-of-day shop. */
@@ -85,29 +90,38 @@ export const useGameStore = create<GameState>()((set, get) => {
     return s.briefing || s.bulletin || s.ticket !== null || s.viewing !== null
   }
 
+  /** The tutorial pauses the clock until it's finished, but the desk stays in play. */
+  const tutorialOn = () => get().tutorial !== null
+
   return {
     ...newGame(rand),
     screen: 'title',
     fade: null,
     speed: 1,
-    startShift: () => !fadingOut() && go({ ...newGame(rand), screen: 'desk' }),
+    startShift: () => !fadingOut() && go({ ...startTutorial(newGame(rand)), screen: 'desk' }),
     returnToTitle: () => !fadingOut() && go({ screen: 'title' }),
-    decide: (decision) => !fadingOut() && !noticeOpen() && go(withScreen(resolveDecision(get(), decision, rand))),
+    decide: (decision) => {
+      if (fadingOut() || noticeOpen()) return
+      if (tutorialOn()) set(tutorialDecide(get(), decision, rand))
+      else go(withScreen(resolveDecision(get(), decision, rand)))
+    },
     dismissTicket: () => set({ ticket: null }),
     inspect: (tool) => !fadingOut() && !noticeOpen() && set(inspect(get(), tool)),
     closeEvidence: () => set({ viewing: null }),
     dismissBriefing: () => set({ briefing: false }),
     dismissBulletin: () => set({ bulletin: false }),
-    tick: (ms) => !fadingOut() && !noticeOpen() && go(withScreen(advanceTime(get(), ms * get().speed))),
+    continueTutorial: () => !fadingOut() && !noticeOpen() && set(continueTutorial(get(), rand)),
+    skipTutorial: () => !fadingOut() && set(endTutorial(get(), rand)),
+    tick: (ms) => !fadingOut() && !noticeOpen() && !tutorialOn() && go(withScreen(advanceTime(get(), ms * get().speed))),
     buy: (item) => !fadingOut() && set(buy(get(), item)),
-    nextDay: () => !fadingOut() && go(withScreen(startNextDay(get(), rand))),
+    nextDay: () => !fadingOut() && go(withScreen(startTutorial(startNextDay(get(), rand)))),
     setSpeed: (speed) => set({ speed }),
     endDay: () => !fadingOut() && go(withScreen(advanceTime(get(), SHIFT_CLOCK.realMs))),
     skipToDay: (day) => {
       if (fadingOut()) return
       const s = get()
       const base = s.screen === 'title' || s.outcome ? newGame(rand) : s
-      go({ ...skipToDay(base, day, rand), screen: 'desk' })
+      go({ ...startTutorial(skipToDay(base, day, rand)), screen: 'desk' })
     },
   }
 })

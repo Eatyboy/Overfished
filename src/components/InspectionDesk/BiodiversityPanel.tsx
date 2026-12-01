@@ -16,7 +16,7 @@ export function BiodiversityPanel({ biodiversity, recovered }: BiodiversityPanel
   const low = value <= PELAGIC_CLOSURE_THRESHOLD
 
   return (
-    <section className={`${styles.panel} ${low ? styles.low : ''}`} aria-label="Marine biodiversity">
+    <section className={`${styles.panel} ${low ? styles.low : ''}`} aria-label="Marine biodiversity" data-tutorial="biodiversity">
       <div className={styles.labelRow}>
         <h2 className={styles.label}>Marine Biodiversity</h2>
         <span className={styles.value}>{value}%</span>

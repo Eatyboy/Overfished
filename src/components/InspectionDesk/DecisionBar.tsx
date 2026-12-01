@@ -14,6 +14,7 @@ export function DecisionBar({ reviewing, onDecide }: DecisionBarProps) {
         type="button"
         disabled={reviewing}
         className={`${styles.button} ${styles.accept}`}
+        data-tutorial="accept"
         onClick={() => onDecide('accept')}
       >
         Accept
@@ -22,6 +23,7 @@ export function DecisionBar({ reviewing, onDecide }: DecisionBarProps) {
         type="button"
         disabled={reviewing}
         className={`${styles.button} ${styles.reject}`}
+        data-tutorial="reject"
         onClick={() => onDecide('reject')}
       >
         Reject

@@ -19,6 +19,17 @@ You're the inspector at the Port of San Diego. Ships come in one at a time, each
 
 The game takes place in **2026** and lasts up to **12 days**, one for each month: Day 1 is 1 January 2026 and Day 12 is 1 December 2026. Each day is a timed shift: the clock runs from **9:00 AM to 5:00 PM** in 15-minute steps over **2 real minutes**, and the player inspects as many ships as they can. At 5 PM the ship at the booth is sent away and the day ends.
 
+### Tutorials
+Days that introduce a core mechanic open with a guided tutorial, after the start-of-day briefing (scripts in `src/data/tutorial.ts`, logic in `src/game/tutorial.ts`). A training card in the top strip explains each step. The rest of the screen dims behind a dark veil, so the parts of the desk the step is about stand out. The shift clock stays stopped until the tutorial is finished.
+
+| Day | Teaches |
+| --- | --- |
+| 1 | The rulebook, matching a report against it, Accept and Reject, the Marine Biodiversity bar, the day timer |
+| 2 | Document discrepancies: a license made out to another vessel, a forged stamp, and a clean vessel to accept |
+| 3 | False negatives: a vessel whose paperwork passes every rule but is on the Blacklist (reject), then how the Blacklist works |
+
+Most steps give the player a scripted vessel to decide on. A wrong call shows a hint and keeps the vessel at the booth until the player gets it right. Tutorial vessels are practice, so they earn no fees, cost nothing and issue no tickets. The other steps close with a button. The debug panel has a **Skip tutorial** button.
+
 ### Fishing reports
 Say **what** a ship caught and **how**. Reports are randomly generated from pools of options:
 

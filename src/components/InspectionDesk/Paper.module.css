@@ -72,3 +72,9 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+/* A highlighter-pen mark on a line of a document, for the tutorial to point at. The spread shadow pads it without moving the text. */
+.marker {
+  background: rgb(240 205 90 / 0.7);
+  box-shadow: 0 0 0 5px rgb(240 205 90 / 0.7);
+}

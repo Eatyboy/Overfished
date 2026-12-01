@@ -18,7 +18,29 @@ import { TicketNotice } from './TicketNotice'
 import { EvidenceNotice } from './EvidenceNotice'
 import { BulletinNotice } from './BulletinNotice'
 import { BriefingNotice } from './BriefingNotice'
+import { TutorialCard } from './TutorialCard'
+import { tutorialLength, tutorialStep } from '../../game/tutorial'
+import type { Marks, TutorialStep } from '../../data/tutorial'
 import styles from './InspectionDesk.module.css'
+
+/** What a tutorial step leaves undimmed: after a wrong call, also what the player missed. */
+const spotlit = (step: TutorialStep, misses: number) =>
+  misses > 0 && step.hintHighlight ? [...step.highlight, ...step.hintHighlight] : step.highlight
+
+/** What a tutorial step marks with a highlighter: after a wrong call, also what the player missed. */
+function markedBy(step: TutorialStep, misses: number): Marks {
+  const { mark = {}, hintMark } = step
+  if (misses === 0 || !hintMark) return mark
+  const both = <T,>(a?: T[], b?: T[]) => (a || b ? [...(a ?? []), ...(b ?? [])] : undefined)
+  return {
+    region: mark.region || hintMark.region,
+    names: mark.names || hintMark.names,
+    stamp: mark.stamp || hintMark.stamp,
+    catches: both(mark.catches, hintMark.catches),
+    rules: both(mark.rules, hintMark.rules),
+    blacklist: both(mark.blacklist, hintMark.blacklist),
+  }
+}
 
 /**
  * The main play screen, laid out in 1440×900 stage units to match Figma.
@@ -48,13 +70,19 @@ export function InspectionDesk() {
   const closeEvidence = useGameStore((s) => s.closeEvidence)
   const dismissBriefing = useGameStore((s) => s.dismissBriefing)
   const dismissBulletin = useGameStore((s) => s.dismissBulletin)
+  const tutorial = useGameStore((s) => s.tutorial)
+  const step = useGameStore(tutorialStep)
+  const continueTutorial = useGameStore((s) => s.continueTutorial)
 
   const drag = useDeskDocuments()
 
   // The shift clock waits for the start-of-day briefing, and the whole game pauses while any notice is
   // open: the clock stops and the desk is inert (no clicks, drags or keyboard focus) until it's dismissed.
   const noticeOpen = briefing || ticket !== null || viewing !== null || bulletin
-  useShiftTimer(tick, noticeOpen)
+  // A tutorial also stops the clock until it's finished, but leaves the desk in play.
+  useShiftTimer(tick, noticeOpen || tutorial !== null)
+  const coaching = step !== null && tutorial !== null && !noticeOpen
+  const marks = coaching ? markedBy(step, tutorial.misses) : undefined
 
   // While a ticket is open the desk keeps showing the vessel the player got wrong.
   const onDesk = ticket?.ship ?? ship
@@ -62,7 +90,7 @@ export function InspectionDesk() {
   const available = useCallback((tool: Tool) => hasTool({ shift, owned }, tool), [shift, owned])
 
   return (
-    <main className={styles.screen}>
+    <main className={styles.screen} data-highlight={coaching ? spotlit(step, tutorial.misses).join(' ') : undefined}>
       <DeskHeader shift={shift} minutes={minutes} money={money} />
 
       <section className={styles.top} inert={noticeOpen}>
@@ -91,11 +119,32 @@ export function InspectionDesk() {
         <DecisionBar reviewing={ticket !== null} onDecide={decide} />
 
         {/* Documents come after the decision bar so they can be laid over it. */}
-        <FishingReport report={onDesk.report} drag={drag('report')} />
-        <FishingLicense license={onDesk.license} priorViolations={onDesk.priorViolations} drag={drag('license')} />
-        <PortRegulations shift={shift} regulations={regulations} drag={drag('regulations')} />
-        {blacklist.length > 0 && <BlacklistDocument names={blacklist} drag={drag('blacklist')} />}
+        <FishingReport report={onDesk.report} drag={drag('report')} marks={marks} />
+        <FishingLicense
+          license={onDesk.license}
+          priorViolations={onDesk.priorViolations}
+          drag={drag('license')}
+          marks={marks}
+        />
+        <PortRegulations
+          shift={shift}
+          regulations={regulations}
+          drag={drag('regulations')}
+          marks={marks}
+        />
+        {blacklist.length > 0 && <BlacklistDocument names={blacklist} drag={drag('blacklist')} marks={marks} />}
       </section>
+
+      {coaching && <div className={styles.dim} aria-hidden="true" />}
+      {coaching && (
+        <TutorialCard
+          step={step}
+          index={tutorial.step}
+          total={tutorialLength(shift.day)}
+          misses={tutorial.misses}
+          onContinue={continueTutorial}
+        />
+      )}
 
       {/* Start of day: the briefing first, then (Day 4) the bulletin. */}
       {briefing && <BriefingNotice shift={shift} onDismiss={dismissBriefing} />}

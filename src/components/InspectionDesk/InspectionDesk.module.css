@@ -58,3 +58,49 @@
     var(--ink) calc(100% - 12px)
   );
 }
+
+/* ---- tutorial: dim everything but what the current step is about (see data/tutorial) ---- */
+
+/*
+ * A dark veil over the whole stage, under the training card (z 9). It lets clicks through, so the
+ * desk stays in play. The spotlit parts are lifted above it (z 8): they beat the documents' inline
+ * z-index, hence !important.
+ */
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: rgb(10 16 20 / 0.62);
+  pointer-events: none;
+  animation: dimIn 200ms ease-out both;
+}
+
+@keyframes dimIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.screen[data-highlight~='report'] [data-tutorial='report'],
+.screen[data-highlight~='license'] [data-tutorial='license'],
+.screen[data-highlight~='regulations'] [data-tutorial='regulations'],
+.screen[data-highlight~='blacklist'] [data-tutorial='blacklist'],
+.screen[data-highlight~='accept'] [data-tutorial='accept'],
+.screen[data-highlight~='reject'] [data-tutorial='reject'],
+.screen[data-highlight~='biodiversity'] [data-tutorial='biodiversity'],
+.screen[data-highlight~='clock'] [data-tutorial='clock'] {
+  z-index: 8 !important;
+}
+
+/* The clock is text in the header: lift it with a patch of the header behind it. */
+.screen[data-highlight~='clock'] [data-tutorial='clock'] {
+  position: relative;
+  background: var(--ink);
+  box-shadow: 0 0 0 10px var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dim {
+    animation: none;
+  }
+}

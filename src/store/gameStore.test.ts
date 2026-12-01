@@ -1,17 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FADE_MS, useGameStore } from './gameStore'
 import { BIODIVERSITY } from '../data/start'
+import { tutorialStep } from '../game/tutorial'
 
 const store = () => useGameStore.getState()
 
 /** Let any scene-change fade finish (black, swap, fade back in). */
 const settle = () => vi.advanceTimersByTime(2 * FADE_MS)
 
-/** Start a shift and close the start-of-day briefing, as a player would before playing. */
+/** Start a shift, close the start-of-day briefing and skip the tutorial, ready to play real vessels. */
 const startPlaying = () => {
   store().startShift()
   settle()
   store().dismissBriefing()
+  store().skipTutorial()
 }
 
 describe('gameStore', () => {
@@ -81,15 +83,17 @@ describe('gameStore', () => {
       vi.advanceTimersByTime(FADE_MS)
       expect(store().elapsedMs).toBe(0)
       store().dismissBriefing()
+      store().skipTutorial()
       store().tick(10_000)
       expect(store().elapsedMs).toBe(10_000)
     })
 
     it('do not fade for changes on the same screen', () => {
       startPlaying()
+      const vessel = store().shift.vesselNumber
       store().decide('accept')
       expect(store().fade).toBeNull()
-      expect(store().shift.vesselNumber).toBe(2)
+      expect(store().shift.vesselNumber).toBe(vessel + 1)
     })
   })
 
@@ -187,13 +191,15 @@ describe('gameStore', () => {
     store().startShift()
     settle()
     expect(store().briefing).toBe(true)
-    const vessel = store().shift.vesselNumber
+    let vessel = store().shift.vesselNumber
     store().decide('accept')
     store().tick(10_000)
     expect(store().shift.vesselNumber).toBe(vessel)
     expect(store().elapsedMs).toBe(0)
 
     store().dismissBriefing()
+    store().skipTutorial()
+    vessel = store().shift.vesselNumber
     useGameStore.setState({ ticket: { arrivalNo: 1, vesselName: 'The Quiet Gull', decision: 'reject', issues: [], hidden: [], ship: store().ship } })
     store().decide('accept')
     store().tick(10_000)
@@ -203,5 +209,34 @@ describe('gameStore', () => {
     store().dismissTicket()
     store().decide('accept')
     expect(store().shift.vesselNumber).toBe(vessel + 1)
+  })
+
+  it('runs the tutorial on day 1 with the clock stopped, and starts the clock once it is done', () => {
+    store().startShift()
+    settle()
+    store().dismissBriefing()
+    expect(store().tutorial).not.toBeNull()
+    const money = store().money
+    store().tick(10_000)
+    expect(store().elapsedMs).toBe(0)
+
+    for (let i = 0; i < 20 && store().tutorial; i++) {
+      const step = tutorialStep(store())!
+      if (step.expect) {
+        store().decide(step.expect === 'accept' ? 'reject' : 'accept')
+        expect(store().tutorial?.misses).toBe(1)
+        store().decide(step.expect)
+      } else store().continueTutorial()
+      if (store().tutorial) {
+        store().tick(10_000)
+        expect(store().elapsedMs).toBe(0)
+      }
+    }
+
+    expect(store().tutorial).toBeNull()
+    expect(store().money).toBe(money)
+    expect(store().ticket).toBeNull()
+    store().tick(10_000)
+    expect(store().elapsedMs).toBe(10_000)
   })
 })
