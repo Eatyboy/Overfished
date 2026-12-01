@@ -101,7 +101,7 @@ Money is the port's operating budget (tuned in `src/data/economy.ts` with the ba
 
 **Blacklist (Day 3 onward):** each day a separate Blacklist slip on the desk lists 5–10 known offenders to reject on sight, and the list changes every day. A third of illegal vessels (including ones whose paperwork looks legal) sail under a blacklisted name, and legal vessels never do. On Day 3, before any verification tool exists, every illegal vessel with clean paperwork is blacklisted.
 
-**The desk:** every document (report, license, regulations, blacklist) can be dragged anywhere. Pressing one brings it to the front, and dropping it off the desk snaps it back on.
+**The desk:** every document (report, license, regulations, blacklist) can be dragged anywhere. Pressing one brings it to the front, and dropping it off the desk snaps it back on. When the rules no longer fit on the regulations sheet, it splits into pages, turned with the dog-eared corners at its bottom left and right. When a tutorial step points at a rule, the sheet turns to that rule's page.
 
 Tools show **evidence, not verdicts**: the player compares what they find with the documents and the regulations. Some legal vessels have harmless mismatches (for example, a different San Diego fishing ground), so a mismatch alone doesn't prove anything. The license card also shows the vessel's **port record** (prior violations). It's a free but imperfect hint, since liars are more likely to have prior violations.
 

@@ -25,10 +25,6 @@ export function BlacklistDocument({ names, drag, marks = {} }: BlacklistDocument
           </li>
         ))}
       </ul>
-
-      <footer className={`${paper.footer} ${styles.footer}`}>
-        <span>Reject on sight</span>
-      </footer>
     </article>
   )
 }

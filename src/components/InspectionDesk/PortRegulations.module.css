@@ -12,19 +12,24 @@
   text-transform: uppercase;
 }
 
-/* Later days list up to 12 rules, so the list scrolls inside the sheet. */
+/*
+ * Later days list up to 12 rules, more than fit on the sheet, so they're split into pages (see
+ * PortRegulations). The list takes the space between the band and the footer.
+ */
 .rules {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
   margin: 12px 0 12px;
-  padding: 0 6px 0 0;
+  padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--paper-muted) transparent;
+}
+
+/* Laying out every rule to measure where the pages break: the overflow is cut off until then. */
+.measuring {
+  overflow: hidden;
 }
 
 .rule {
@@ -69,7 +74,80 @@
   color: var(--paper-muted);
 }
 
+/* Holds the page number. Always laid out (hidden on a single page) so the space for rules never changes. */
 .footer {
-  padding-top: 12px;
-  border-top: 2px solid var(--ink);
+  justify-content: center;
+}
+
+.pageNo {
+  font-size: 11px;
+  color: var(--paper-muted);
+}
+
+.single {
+  visibility: hidden;
+}
+
+/*
+ * Page turning: a dog-eared corner. The corner of the sheet is folded over, so the triangle at the very
+ * corner shows the next page underneath (paper, a shade darker), a dark crease runs along the fold, and the flap shows the paper's paler back.
+ * It sits over the sheet's usual folded corner (Paper.module.css), and lifts a little further on hover.
+ */
+.ear {
+  --size: 34px;
+  --under: #c9bd94;
+  --crease: #3f3226;
+  --flap: #eee6c9;
+
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition:
+    width 120ms steps(2),
+    height 120ms steps(2);
+}
+
+.earRight {
+  right: 0;
+  background: linear-gradient(
+    to top left,
+    var(--under) calc(50% - 2px),
+    var(--crease) calc(50% - 2px) 50%,
+    var(--flap) 50%
+  );
+}
+
+.earLeft {
+  left: 0;
+  background: linear-gradient(
+    to top right,
+    var(--under) calc(50% - 2px),
+    var(--crease) calc(50% - 2px) 50%,
+    var(--flap) 50%
+  );
+}
+
+.ear:hover {
+  --size: 42px;
+  --flap: #f5efd8;
+}
+
+.ear:active {
+  --size: 30px;
+}
+
+.ear:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ear {
+    transition: none;
+  }
 }
